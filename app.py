@@ -1,16 +1,25 @@
 import gradio as gr
+
 gr.close_all()
 
-def getDetails(name, age, preference, hobbies):
-  return f"Name: (name}\nAge: (age)\nSubject Preference: (preference)\n Hobbies: ([h for h in hobbies])"
+def details (name, age, preference, hobbies, profile pic):
 
-demo gr. Interface(
-  fn-getDetails,
-  inputs [gr. Textbox(label="Name: "), 9
-     gr.Slider (label="Age: "), 10
-     gr.Radio(label="Subject Preference:", choices=['C', 'C#', 'Java', 'Python']), 11
-     gr. Checkboxgroup(label='Hobbies:', choices['Painting', 'Singing', 'Reading', 'Gaming'])
-  ],
-  outputs [gr.Textbox()]
-)
+return profile_pic, f"Name: {name}\nAge:{age}\nSubject Preference: {preference}\n Hobbies: {[h for h in hobbies]}"
+
+demo = gr.Interface(
+
+fn=details,
+
+inputs=[gr.Textbox(label="Name:"),
+
+gr.Slider(label="Age:"),
+
+gr.Radio(label="Subject Preference: ", choices=['C','C#', 'Java', 'Python']),
+
+gr.Checkboxgroup(label='Hobbies:', choices=['Painting', 'Singing', 'Reading', 'Gaming']),
+
+gr. Image(label-'Profile pic'),
+
+outputs=[gr.Image, gr.Textbox()],
+
 demo.launch()
